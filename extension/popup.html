@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="assistant-popup">
+    <main class="popup-shell">
+        <header class="popup-title">
+            <span class="popup-mark" aria-hidden="true">BA</span>
+            <h1>Browser Assistant</h1>
+        </header>
+        <section class="popup-card" aria-label="Server status">
+            <div>Server <span id="server-status" role="status">Checking…</span></div>
+            <p id="journal-countdown" hidden></p>
+             <button type="button" id="open-separate-panel">Open separate panel for this tab</button>
+             <p id="separate-panel-status" role="status" hidden></p>
+        </section>
+        <section class="popup-card" aria-labelledby="backend-connection-title">
+            <h2 id="backend-connection-title">Backend connection</h2>
+            <label for="backend-url">Server URL</label>
+            <input id="backend-url" type="url" placeholder="http://127.0.0.1:8000" autocomplete="off">
+            <label for="backend-token">API password</label>
+            <input id="backend-token" type="password" autocomplete="off">
+            <button id="save-backend" type="button">Save backend</button>
+            <p id="backend-settings-status" role="status" hidden></p>
+        </section>
+        <section class="popup-card" id="presentation-workspace-card" aria-labelledby="pw-title">
+            <div class="pw-card-head">
+                <h2 id="pw-title">Presentation Workspace</h2>
+                <span id="pw-status-badge" class="pw-badge">Inactive</span>
+            </div>
+            <label class="pw-toggle-row"><input id="pw-enabled" type="checkbox"> Enable Presentation Workspace</label>
+            <div id="pw-body" hidden>
+                <div class="pw-detect-row">
+                    <span id="pw-display-summary">Checking displays…</span>
+                    <button id="pw-detect-displays" type="button">Detect displays</button>
+                </div>
+                <div id="pw-preview" class="pw-preview" aria-label="Display arrangement preview"></div>
+                <div class="pw-dims-grid">
+                    <div class="popup-field">
+                        <label for="pw-theme">Theme</label>
+                        <select id="pw-theme">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                            <option value="auto">Auto</option>
+                        </select>
+                    </div>
+                    <div class="popup-field">
+                        <label for="pw-width">Width</label>
+                        <input id="pw-width" type="number" min="340" max="720" step="10">
+                    </div>
+                    <div class="popup-field">
+                        <label for="pw-height">Height</label>
+                        <input id="pw-height" type="number" min="420" max="1080" step="10">
+                    </div>
+                </div>
+                <div class="pw-actions-row">
+                    <button id="pw-start" class="pw-btn-primary" type="button">Start Workspace</button>
+                    <button id="pw-restore-default" type="button">Restore Default</button>
+                    <button id="pw-stop" type="button">Stop</button>
+                </div>
+                <p id="pw-notice" role="status" hidden></p>
+                <p id="pw-error" role="alert" hidden></p>
+                <details id="pw-share-guide" class="pw-guide">
+                    <summary>Screen-share safety guide</summary>
+                    <div class="popup-field">
+                        <label for="pw-share-app">App</label>
+                        <select id="pw-share-app">
+                            <option value="teams">Microsoft Teams</option>
+                            <option value="meet">Google Meet</option>
+                            <option value="zoom">Zoom</option>
+                            <option value="obs">OBS Studio</option>
+                            <option value="windows">Windows Screen Recording</option>
+                        </select>
+                    </div>
+                    <div id="pw-share-steps"></div>
+                </details>
+            </div>
+        </section>
+        <section class="popup-card" aria-labelledby="agentic-settings-title">
+            <h2 id="agentic-settings-title">Agentic V3 (Experimental)</h2>
+            <label><input id="agentic-enabled" type="checkbox"> Enable Agentic task monitor</label>
+            <label for="agentic-token">Agentic API token</label>
+            <input id="agentic-token" type="password" autocomplete="off">
+            <button id="save-agentic" type="button">Save Agentic settings</button>
+            <p id="agentic-settings-status" role="status" hidden></p>
+            <div id="agentic-origins-section" class="agentic-origins">
+                <div class="agentic-origins-head">
+                    <strong>Authorized websites</strong>
+                    <button id="refresh-agentic-origins" type="button">Refresh</button>
+                </div>
+                <p id="agentic-origins-status" role="status" hidden></p>
+                <ul id="agentic-origins-list" class="agentic-origins-list"></ul>
+            </div>
+        </section>
+        <section class="popup-card" aria-labelledby="popup-shortcuts">
+            <h2 id="popup-shortcuts">Keyboard shortcuts</h2>
+            <div class="shortcut-row"><span>Open panel</span> <span><kbd>`</kbd> <kbd>⌃⇧O</kbd></span></div>
+            <div class="shortcut-row"><span>Close panel</span> <span><kbd>]</kbd> <kbd>⌃⇧X</kbd></span></div>
+            <div class="shortcut-row"><span>Vision scan</span> <span><kbd>\</kbd> <kbd>⌃⇧S</kbd></span></div>
+            <div class="shortcut-row"><span>Minimal mode</span> <span><kbd>[</kbd> <kbd>⌃⇧M</kbd></span></div>
+            <div class="shortcut-row"><span>Fill and submit journal</span> <kbd>⌥J</kbd></div>
+            <div class="shortcut-row"><span>Start, pause or resume</span> <kbd>⌥A</kbd></div>
+            <div class="shortcut-row"><span>Answer and submit</span> <kbd>⇧4</kbd></div>
+            <div class="shortcut-row"><span>Select without submitting</span> <kbd>⇧3</kbd></div>
+            <div class="shortcut-row" title="Or bind any global shortcut in chrome://extensions/shortcuts"><span>Toggle Agentic V3</span> <kbd>⌥Q</kbd></div>
+        </section>
+    </main>
+    <script src="presentation-workspace.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
